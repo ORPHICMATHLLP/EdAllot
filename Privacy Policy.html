@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <title>Privacy Policy | EdAllot</title>
+        <style>
+            :root {
+                --bg: #f2f2f7;
+                --surface: #ffffff;
+                --text: #1c1c1e;
+                --text-secondary: #6c6c70;
+                --separator: rgba(60, 60, 67, 0.16);
+                --accent: #007aff;
+                --accent-soft: rgba(0, 122, 255, 0.12);
+                --green: #34c759;
+                --green-soft: rgba(52, 199, 89, 0.14);
+                --radius: 12px;
+            }
+            
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #000000;
+                    --surface: #1c1c1e;
+                    --text: #ffffff;
+                    --text-secondary: #98989f;
+                    --separator: rgba(84, 84, 88, 0.48);
+                    --accent: #0a84ff;
+                    --accent-soft: rgba(10, 132, 255, 0.2);
+                    --green: #30d158;
+                    --green-soft: rgba(48, 209, 88, 0.2);
+                }
+            }
+            
+            * {
+                box-sizing: border-box;
+            }
+            
+            body {
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.55;
+                -webkit-font-smoothing: antialiased;
+            }
+            
+            .container {
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 24px 16px 56px;
+            }
+            
+            header {
+                margin-bottom: 20px;
+            }
+            
+            .badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 999px;
+                background: var(--green-soft);
+                color: var(--green);
+                font-size: 12px;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 28px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin: 0 0 6px;
+            }
+            
+            .meta {
+                margin: 0;
+                font-size: 14px;
+                color: var(--text-secondary);
+            }
+            
+            .card {
+                background: var(--surface);
+                border-radius: var(--radius);
+                padding: 18px 20px;
+                margin-bottom: 16px;
+            }
+            
+            .summary-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 8px;
+            }
+            
+            .summary-item {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                padding-bottom: 10px;
+                border-bottom: 0.5px solid var(--separator);
+                font-size: 14px;
+            }
+            
+            .summary-item:last-child {
+                padding-bottom: 0;
+                border-bottom: 0;
+            }
+            
+            .summary-label {
+                color: var(--text-secondary);
+            }
+            
+            .summary-value {
+                font-weight: 600;
+                text-align: right;
+            }
+            
+            h2 {
+                font-size: 17px;
+                font-weight: 600;
+                margin: 0 0 8px;
+                letter-spacing: -0.01em;
+            }
+            
+            p {
+                margin: 0 0 12px;
+                font-size: 15px;
+                color: var(--text);
+            }
+            
+            p:last-child {
+                margin-bottom: 0;
+            }
+            
+            ul {
+                margin: 0 0 12px;
+                padding-left: 20px;
+                font-size: 15px;
+            }
+            
+            li {
+                margin-bottom: 6px;
+            }
+            
+            li:last-child {
+                margin-bottom: 0;
+            }
+            
+            a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+            
+            a:hover {
+                text-decoration: underline;
+            }
+            
+            footer {
+                margin-top: 24px;
+                text-align: center;
+                font-size: 13px;
+                color: var(--text-secondary);
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <header>
+                <span class="badge">100% On-Device Storage</span>
+                <h1>Privacy Policy</h1>
+                <p class="meta">EdAllot &middot; Effective Date: December 14, 2026</p>
+            </header>
+            
+            <section class="card">
+                <h2>At a Glance</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Data Collected by Developer</span>
+                        <span class="summary-value">None</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Primary Storage Location</span>
+                        <span class="summary-value">Your Device (SwiftData)</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Analytics, Ads, or Tracking</span>
+                        <span class="summary-value">None</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Backups &amp; Exports</span>
+                        <span class="summary-value">User-Controlled (Files / iCloud Drive)</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>1. Zero Data Collection</h2>
+                <p>EdAllot is developed by ORPHICMATHLLP with a local-first, privacy-focused architecture. We do not collect, transmit, sell, or store any personal data, usage analytics, crash telemetry, or directory records on external servers.</p>
+                <p>The app does not require account registration, does not include third-party advertising networks, and does not embed third-party analytics or tracking SDKs.</p>
+            </section>
+            
+            <section class="card">
+                <h2>2. On-Device Storage</h2>
+                <p>All records you create or import in EdAllot, including teacher profiles, parent inquiries, student details, notes, allotments, and referral logs, are stored exclusively on your iPhone or iPad using Apple's local SwiftData database.</p>
+                <p>App preferences such as Auto-Lock timers, backup frequency, and retention limits are stored locally in iOS UserDefaults. ORPHICMATHLLP has no access to any data stored in the app.</p>
+            </section>
+            
+            <section class="card">
+                <h2>3. Face ID, Touch ID, and Device Passcode</h2>
+                <p>EdAllot uses Apple's native LocalAuthentication framework to lock the directory, protect sensitive actions (such as deleting records, importing or exporting data, and changing backup settings), and lock Handoff intake sessions.</p>
+                <p>Biometric authentication is handled entirely by iOS inside the device's Secure Enclave. EdAllot only receives a pass or fail result from the operating system and never accesses, reads, or stores your Face ID, Touch ID, or Passcode credentials.</p>
+            </section>
+            
+            <section class="card">
+                <h2>4. Automatic Backups, Files, and iCloud Drive</h2>
+                <p>If you enable Automatic Backups or run a manual CSV export, EdAllot generates standard UTF-8 CSV snapshots (Teachers, Parent Inquiries, and Referral Logs) in the destination you choose:</p>
+                <ul>
+                    <li><strong>On-Device Files Folder:</strong> By default, automatic snapshots are saved inside the app's local Documents directory, visible in Apple's Files app under "On My iPhone" or "On My iPad".</li>
+                    <li><strong>Custom Files or iCloud Drive Folder:</strong> If you choose a custom folder through the iOS document picker, EdAllot stores a local iOS security-scoped bookmark solely to write scheduled snapshots to that folder and prune older snapshots according to your retention setting.</li>
+                </ul>
+                <p>When you choose a folder inside iCloud Drive or another cloud storage provider connected to the Files app, synchronization and storage of those backup files are governed by Apple's iCloud Privacy Policy or your chosen storage provider's terms. ORPHICMATHLLP cannot access your backups.</p>
+            </section>
+            
+            <section class="card">
+                <h2>5. Optional Remote Intake Web Form &amp; Sharing</h2>
+                <p>If you use the optional hosted remote intake web form to collect teacher or parent responses, all form entries are packaged locally inside the respondent's web browser into an import code or JSON file. The web form does not transmit or save submissions to any backend server.</p>
+                <p>When you choose to share teacher recommendations, inquiry digests, or exported CSV files using the iOS Share Sheet (for example via WhatsApp, Messages, or Mail), you control which recipients and external apps receive that information.</p>
+            </section>
+            
+            <section class="card">
+                <h2>6. Your Responsibility as Data Controller</h2>
+                <p>Because EdAllot stores records solely on your device for your tutoring or coordination workflow, you are solely responsible for the personal contact information you collect, store, back up, and share using the app, including obtaining any required consent from teachers, parents, or guardians and complying with applicable local data protection laws.</p>
+            </section>
+            
+            <section class="card">
+                <h2>7. Deleting Your Data</h2>
+                <p>You can delete individual teachers, inquiries, or referral logs at any time inside the app. Uninstalling EdAllot permanently removes its local SwiftData database and preferences from your device. Any CSV backups you saved to a custom iCloud Drive or Files folder remain under your control and can be deleted directly in the Files app.</p>
+            </section>
+            
+            <section class="card">
+                <h2>8. Changes to This Policy</h2>
+                <p>If EdAllot's data practices ever change in a future update, this Privacy Policy will be updated at this URL with a revised effective date.</p>
+            </section>
+            
+            <section class="card">
+                <h2>9. Contact</h2>
+                <p>If you have questions about this Privacy Policy, contact ORPHICMATHLLP at <a href="mailto:yashGshah@orphicmath.com">yashGshah@orphicmath.com</a>.</p>
+            </section>
+            
+            <footer>
+                &copy; 2026 ORPHICMATHLLP. All rights reserved.
+            </footer>
+        </main>
+    </body>
+</html>
