@@ -285,19 +285,6 @@
                 cursor: pointer;
             }
             
-            .link-btn {
-                display: block;
-                width: 100%;
-                text-align: center;
-                text-decoration: none;
-                border-radius: var(--radius-card);
-                padding: 13px 16px;
-                font-size: 15px;
-                font-weight: 600;
-                background: var(--accent-soft);
-                color: var(--accent);
-            }
-            
             .result-view {
                 display: none;
             }
@@ -546,7 +533,6 @@
                     <button type="button" class="primary-btn" id="shareBtn" style="margin-top:0;">Share Response</button>
                     <button type="button" class="secondary-btn" id="copyBtn">Copy Import Code</button>
                     <button type="button" class="secondary-btn" id="downloadBtn">Download .json File</button>
-                    <a class="link-btn" id="openAppLink" href="#">Open Directly in App</a>
                     <button type="button" class="secondary-btn" id="editBtn">Edit Details</button>
                 </div>
                 
@@ -559,10 +545,7 @@
         <script>
             (() => {
                 const CONFIG = {
-                    tokenPrefix: "TDB1:",
-                    urlScheme: "teacherdb",
-                    deepLinkHost: "import",
-                    deepLinkQueryParam: "d"
+                    tokenPrefix: "TDB1:"
                 };
                 
                 const PRESETS = {
@@ -585,7 +568,6 @@
                     modes: new Set(),
                     lastPayload: null,
                     lastToken: "",
-                    lastDeepLink: "",
                     lastShareText: ""
                 };
                 
@@ -632,7 +614,6 @@
                     shareBtn: document.getElementById("shareBtn"),
                     copyBtn: document.getElementById("copyBtn"),
                     downloadBtn: document.getElementById("downloadBtn"),
-                    openAppLink: document.getElementById("openAppLink"),
                     editBtn: document.getElementById("editBtn"),
                     toast: document.getElementById("toast")
                 };
@@ -978,7 +959,6 @@
                     const json = JSON.stringify(payload);
                     const encoded = encodeBase64URL(json);
                     const token = `${CONFIG.tokenPrefix}${encoded}`;
-                    const deepLink = `${CONFIG.urlScheme}://${CONFIG.deepLinkHost}?${CONFIG.deepLinkQueryParam}=${encoded}`;
                     
                     const header = payload.kind === "teacher"
                     ? `Teacher Onboarding — ${payload.name}`
@@ -986,12 +966,10 @@
                     
                     state.lastPayload = payload;
                     state.lastToken = token;
-                    state.lastDeepLink = deepLink;
                     state.lastShareText = `${header}\n\n${token}`;
                     
                     renderSummary(payload);
                     els.responseOutput.value = token;
-                    els.openAppLink.href = deepLink;
                     
                     els.form.classList.add("hidden");
                     els.modeSwitcher.classList.add("hidden");
