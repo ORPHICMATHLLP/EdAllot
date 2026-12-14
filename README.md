@@ -11,3 +11,4 @@ Static, privacy-first web pages hosted via GitHub Pages for **EdAllot** (iOS / i
 | **Parent Inquiry Form** | `EdAllot.html?type=inquiry` | https://ORPHICMATHLLP.github.io/EdAllot/EdAllot.html?type=inquiry |
 | **Privacy Policy** | `Privacy Policy.html` | https://ORPHICMATHLLP.github.io/EdAllot/Privacy%20Policy.html |
 | **Terms of Use** | `Terms of Use.html` | https://ORPHICMATHLLP.github.io/EdAllot/Terms%20of%20Use.html |
+| **Support & FAQ** | `Support.html` | https://ORPHICMATHLLP.github.io/EdAllot/Support.html |
