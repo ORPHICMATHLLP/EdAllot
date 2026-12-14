@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <title>Support &amp; FAQ | EdAllot</title>
+        <style>
+            :root {
+                --bg: #f2f2f7;
+                --surface: #ffffff;
+                --text: #1c1c1e;
+                --text-secondary: #6c6c70;
+                --separator: rgba(60, 60, 67, 0.16);
+                --accent: #007aff;
+                --accent-soft: rgba(0, 122, 255, 0.12);
+                --radius: 12px;
+            }
+            
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #000000;
+                    --surface: #1c1c1e;
+                    --text: #ffffff;
+                    --text-secondary: #98989f;
+                    --separator: rgba(84, 84, 88, 0.48);
+                    --accent: #0a84ff;
+                    --accent-soft: rgba(10, 132, 255, 0.2);
+                }
+            }
+            
+            * {
+                box-sizing: border-box;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            body {
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.55;
+                -webkit-font-smoothing: antialiased;
+            }
+            
+            .container {
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 24px 16px 56px;
+            }
+            
+            header {
+                margin-bottom: 22px;
+            }
+            
+            .badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 999px;
+                background: var(--accent-soft);
+                color: var(--accent);
+                font-size: 12px;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 28px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin: 0 0 6px;
+            }
+            
+            .meta {
+                margin: 0;
+                font-size: 15px;
+                color: var(--text-secondary);
+            }
+            
+            .section-header {
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: var(--text-secondary);
+                margin: 24px 0 8px 14px;
+            }
+            
+            .card {
+                background: var(--surface);
+                border-radius: var(--radius);
+                overflow: hidden;
+            }
+            
+            .card-padded {
+                background: var(--surface);
+                border-radius: var(--radius);
+                padding: 18px 20px;
+            }
+            
+            details {
+                border-bottom: 0.5px solid var(--separator);
+            }
+            
+            details:last-child {
+                border-bottom: 0;
+            }
+            
+            summary {
+                list-style: none;
+                cursor: pointer;
+                padding: 15px 18px;
+                font-size: 15px;
+                font-weight: 600;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                color: var(--text);
+            }
+            
+            summary::-webkit-details-marker {
+                display: none;
+            }
+            
+            summary::after {
+                content: "+";
+                font-size: 20px;
+                font-weight: 400;
+                color: var(--text-secondary);
+                line-height: 1;
+                flex-shrink: 0;
+                transition: transform 0.15s ease;
+            }
+            
+            details[open] summary::after {
+                content: "\2212";
+                color: var(--accent);
+            }
+            
+            .answer {
+                padding: 0 18px 16px;
+                font-size: 14.5px;
+                color: var(--text-secondary);
+            }
+            
+            .answer p {
+                margin: 0 0 10px;
+            }
+            
+            .answer p:last-child {
+                margin-bottom: 0;
+            }
+            
+            .answer ul,
+            .answer ol {
+                margin: 0 0 10px;
+                padding-left: 20px;
+            }
+            
+            .answer li {
+                margin-bottom: 5px;
+            }
+            
+            .answer li:last-child {
+                margin-bottom: 0;
+            }
+            
+            .answer strong {
+                color: var(--text);
+            }
+            
+            .link-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 14px 18px;
+                border-bottom: 0.5px solid var(--separator);
+                text-decoration: none;
+                color: var(--text);
+                font-size: 15px;
+                font-weight: 500;
+            }
+            
+            .link-row:last-child {
+                border-bottom: 0;
+            }
+            
+            .link-row span.arrow {
+                color: var(--text-secondary);
+                font-size: 14px;
+            }
+            
+            .contact-btn {
+                display: inline-block;
+                margin-top: 12px;
+                padding: 11px 18px;
+                border-radius: 10px;
+                background: var(--accent);
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
+            }
+            
+            .contact-text {
+                margin: 0;
+                font-size: 15px;
+                color: var(--text-secondary);
+            }
+            
+            code {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 13px;
+                padding: 1px 5px;
+                border-radius: 5px;
+                background: var(--accent-soft);
+                color: var(--accent);
+            }
+            
+            footer {
+                margin-top: 28px;
+                text-align: center;
+                font-size: 13px;
+                color: var(--text-secondary);
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <header>
+                <span class="badge">Help Center</span>
+                <h1>Support &amp; FAQ</h1>
+                <p class="meta">Answers to common questions about EdAllot, privacy locks, remote intake, and CSV backups.</p>
+            </header>
+            
+            <!-- FACE ID & PRIVACY LOCK -->
+            <div class="section-header">Face ID Lock &amp; Privacy</div>
+            <div class="card">
+                <details>
+                    <summary>How do I enable Face ID, Touch ID, or Passcode lock?</summary>
+                    <div class="answer">
+                        <p>Open <strong>Settings</strong> inside EdAllot and toggle on App Lock. You can also set an Auto-Lock timer so the directory locks automatically after you switch apps or leave your device idle.</p>
+                        <p>When App Lock is enabled, EdAllot also blurs your screen in the iOS App Switcher so sensitive teacher and parent details stay hidden.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>What happens if Face ID fails or I am wearing a mask?</summary>
+                    <div class="answer">
+                        <p>EdAllot uses Apple's native LocalAuthentication framework. If Face ID or Touch ID does not recognize you, iOS automatically offers your standard device Passcode as a fallback. Your credentials never leave Apple's Secure Enclave.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Why does the app ask for confirmation and Face ID before deleting records?</summary>
+                    <div class="answer">
+                        <p>Every destructive action (deleting a teacher, inquiry, or referral log) always requires a confirmation prompt first, followed by owner authentication if your active owner session has expired. This protects your directory from accidental swipes.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Where is my directory data stored?</summary>
+                    <div class="answer">
+                        <p>100% on your iPhone or iPad using Apple's local SwiftData database. There are no accounts, no mandatory cloud servers, and no tracking SDKs.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- HANDOFF MODE -->
+            <div class="section-header">Handoff Mode</div>
+            <div class="card">
+                <details>
+                    <summary>What is Handoff Mode and when should I use it?</summary>
+                    <div class="answer">
+                        <p>Handoff Mode lets you hand your iPhone or iPad directly to a teacher or parent in person so they can fill out their own onboarding or inquiry form without being able to view, search, or navigate your directory.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>How do I exit Handoff Mode and return to my directory?</summary>
+                    <div class="answer">
+                        <p>Once the form is submitted (or if you need to exit early), tap exit and verify with Face ID, Touch ID, or your device Passcode. Only the device owner can unlock the rest of the app.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Will Automatic Backups run while someone is filling out a Handoff form?</summary>
+                    <div class="answer">
+                        <p>No. Automatic background backups are paused during active Handoff sessions and resume normally once you return to your owner session.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- REMOTE INTAKE FORMS -->
+            <div class="section-header">Remote Intake Forms</div>
+            <div class="card">
+                <details>
+                    <summary>How do remote onboarding and inquiry forms work?</summary>
+                    <div class="answer">
+                        <p>Send a teacher or parent the hosted web form link directly from EdAllot. When they complete the web form, their browser packages their details locally with zero server storage and generates a ready-to-share response.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>How do I import a completed remote response into the app?</summary>
+                    <div class="answer">
+                        <p>EdAllot supports two quick import methods:</p>
+                        <ol>
+                            <li><strong>Clipboard (<code>TDB1:</code> code or WhatsApp reply):</strong> Copy the full message they sent you, open <strong>Import Remote Response</strong> in the app, and tap <strong>Paste &amp; Parse from Clipboard</strong>.</li>
+                            <li><strong>JSON File:</strong> Select a downloaded <code>.json</code> response file using <strong>Import .json Response File</strong>.</li>
+                        </ol>
+                        <p>Every response opens in a review screen so you can check or edit any field before saving to your database.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Why does the Parent Inquiry form only allow one Board and one Grade?</summary>
+                    <div class="answer">
+                        <p>Each inquiry represents a single student's curriculum requirement, so limiting Board and Grade to one selection keeps automatic teacher matching accurate. Teachers can select multiple boards, subjects, and grade ranges.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- CSV BACKUPS & RESTORE -->
+            <div class="section-header">Automatic Backups &amp; CSV Portability</div>
+            <div class="card">
+                <details>
+                    <summary>How do Automatic Backups work?</summary>
+                    <div class="answer">
+                        <p>Go to <strong>Settings &rarr; Automatic Backups</strong> and choose a <strong>Daily</strong> or <strong>Weekly</strong> schedule. Whenever your chosen interval has passed and you leave the app, EdAllot saves a timestamped snapshot folder containing <code>Teachers.csv</code>, <code>Parent_Inquiries.csv</code>, and <code>Referral_Logs.csv</code>.</p>
+                        <p>Older snapshots beyond your chosen retention limit (Last 5, 10, or 20 backups) are cleaned up automatically.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>How do I save backups to iCloud Drive so my data survives a lost device?</summary>
+                    <div class="answer">
+                        <p>In <strong>Settings &rarr; Automatic Backups</strong>, tap <strong>Choose iCloud Drive or Files Folder</strong> and select (or create) a folder inside iCloud Drive. Backups will then sync across your Apple devices automatically via your own iCloud account.</p>
+                        <p>If you leave the default setting, backups save locally to <strong>Files &rarr; On My iPhone (or iPad) &rarr; EdAllot &rarr; Automatic Backups</strong>. Run <strong>Back Up Now</strong> once if the folder does not appear in the Files app yet.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>How do I restore from a CSV backup or move to a new iPhone?</summary>
+                    <div class="answer">
+                        <p>Open <strong>Settings &rarr; Import CSV Backup</strong> and select one or all three files (<code>Teachers.csv</code>, <code>Parent_Inquiries.csv</code>, and <code>Referral_Logs.csv</code>) at once. The importer automatically processes them in order (Teachers, then Inquiries, then Referrals) so teacher allotments and referral history reconnect cleanly.</p>
+                        <p>Toggle <strong>Update Matching Records</strong> on to refresh existing entries by phone number or name, or turn it off to import only brand-new rows.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Can I open exported CSV files in Excel, Numbers, or Google Sheets?</summary>
+                    <div class="answer">
+                        <p>Yes. All manual exports and automatic backups are encoded as standard UTF-8 with BOM so special characters, names, and phone numbers open cleanly in Microsoft Excel, Apple Numbers, and Google Sheets.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- QUICK LINKS -->
+            <div class="section-header">Related Pages</div>
+            <div class="card">
+                <a class="link-row" href="./EdAllot.html">
+                    <span>Remote Intake Form</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a class="link-row" href="./Privacy%20Policy.html">
+                    <span>Privacy Policy</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a class="link-row" href="./Terms%20of%20Use.html">
+                    <span>Terms of Use</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+            </div>
+            
+            <!-- DIRECT CONTACT -->
+            <div class="section-header">Still Need Help?</div>
+            <div class="card-padded">
+                <p class="contact-text">Have a question, bug report, or feature request? Email us and include your iOS version and a brief description of what happened.</p>
+                <a class="contact-btn" href="mailto:yashGshah@orphicmath.com?subject=%5BApp%20Name%5D%20Support%20Request">Email Support</a>
+            </div>
+            
+            <footer>
+                &copy; 2026 ORPHICMATHLLP. All rights reserved.
+            </footer>
+        </main>
+    </body>
+</html>
