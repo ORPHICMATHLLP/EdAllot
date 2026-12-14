@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <title>Directory Intake Form</title>
+        <style>
+            :root {
+                --bg: #f2f2f7;
+                --surface: #ffffff;
+                --surface-secondary: #f2f2f7;
+                --text: #1c1c1e;
+                --text-secondary: #6c6c70;
+                --separator: rgba(60, 60, 67, 0.16);
+                --accent: #007aff;
+                --accent-soft: rgba(0, 122, 255, 0.12);
+                --green: #34c759;
+                --green-soft: rgba(52, 199, 89, 0.14);
+                --red: #ff3b30;
+                --chip-bg: rgba(118, 118, 128, 0.12);
+                --radius-card: 12px;
+                --radius-input: 10px;
+            }
+            
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #000000;
+                    --surface: #1c1c1e;
+                    --surface-secondary: #2c2c2e;
+                    --text: #ffffff;
+                    --text-secondary: #98989f;
+                    --separator: rgba(84, 84, 88, 0.48);
+                    --accent: #0a84ff;
+                    --accent-soft: rgba(10, 132, 255, 0.2);
+                    --green: #30d158;
+                    --green-soft: rgba(48, 209, 88, 0.2);
+                    --red: #ff453a;
+                    --chip-bg: rgba(118, 118, 128, 0.24);
+                }
+            }
+            
+            * {
+                box-sizing: border-box;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            body {
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.45;
+                -webkit-font-smoothing: antialiased;
+            }
+            
+            .container {
+                max-width: 640px;
+                margin: 0 auto;
+                padding: 20px 16px 48px;
+            }
+            
+            header {
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin: 0 0 6px;
+            }
+            
+            .subtitle {
+                margin: 0;
+                font-size: 15px;
+                color: var(--text-secondary);
+            }
+            
+            .segmented {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px;
+                padding: 3px;
+                border-radius: 10px;
+                background: var(--chip-bg);
+                margin-bottom: 22px;
+            }
+            
+            .segmented button {
+                border: 0;
+                background: transparent;
+                color: var(--text);
+                font: inherit;
+                font-size: 14px;
+                font-weight: 600;
+                padding: 9px 12px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background 0.15s ease, box-shadow 0.15s ease;
+            }
+            
+            .segmented button.active {
+                background: var(--surface);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            }
+            
+            .section-header {
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: var(--text-secondary);
+                margin: 22px 0 8px 14px;
+            }
+            
+            .card {
+                background: var(--surface);
+                border-radius: var(--radius-card);
+                overflow: hidden;
+            }
+            
+            .field {
+                padding: 12px 16px;
+                border-bottom: 0.5px solid var(--separator);
+            }
+            
+            .field:last-child {
+                border-bottom: 0;
+            }
+            
+            .field-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text-secondary);
+                margin-bottom: 6px;
+            }
+            
+            .req {
+                color: var(--red);
+                margin-left: 2px;
+            }
+            
+            .hint {
+                font-size: 12px;
+                font-weight: 400;
+                color: var(--text-secondary);
+            }
+            
+            input[type="text"],
+            input[type="tel"],
+            input[type="email"],
+            input[type="number"],
+            select,
+            textarea {
+                width: 100%;
+                border: 0;
+                background: transparent;
+                color: var(--text);
+                font: inherit;
+                font-size: 16px;
+                padding: 2px 0;
+                outline: none;
+            }
+            
+            textarea {
+                min-height: 84px;
+                resize: vertical;
+            }
+            
+            .inline-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            
+            .exp-preview {
+                margin-top: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--accent);
+            }
+            
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 6px;
+            }
+            
+            .chip {
+                border: 0;
+                border-radius: 999px;
+                padding: 7px 13px;
+                font: inherit;
+                font-size: 14px;
+                font-weight: 500;
+                background: var(--chip-bg);
+                color: var(--text);
+                cursor: pointer;
+                transition: background 0.12s ease, color 0.12s ease;
+            }
+            
+            .chip.selected {
+                background: var(--accent);
+                color: #ffffff;
+            }
+            
+            .quick-ranges {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin: 4px 0 8px;
+            }
+            
+            .quick-btn {
+                border: 0;
+                border-radius: 6px;
+                padding: 4px 9px;
+                font: inherit;
+                font-size: 12px;
+                font-weight: 600;
+                background: var(--accent-soft);
+                color: var(--accent);
+                cursor: pointer;
+            }
+            
+            .custom-entry {
+                margin-top: 10px;
+                padding-top: 8px;
+                border-top: 0.5px dashed var(--separator);
+            }
+            
+            .custom-entry input {
+                font-size: 14px;
+            }
+            
+            .error-banner {
+                display: none;
+                margin-top: 16px;
+                padding: 12px 14px;
+                border-radius: var(--radius-input);
+                background: rgba(255, 59, 48, 0.12);
+                color: var(--red);
+                font-size: 14px;
+                font-weight: 500;
+            }
+            
+            .error-banner.visible {
+                display: block;
+            }
+            
+            .primary-btn {
+                width: 100%;
+                margin-top: 22px;
+                border: 0;
+                border-radius: var(--radius-card);
+                padding: 15px 18px;
+                font: inherit;
+                font-size: 16px;
+                font-weight: 600;
+                background: var(--accent);
+                color: #ffffff;
+                cursor: pointer;
+            }
+            
+            .primary-btn:active {
+                opacity: 0.85;
+            }
+            
+            .secondary-btn {
+                width: 100%;
+                border: 0;
+                border-radius: var(--radius-card);
+                padding: 13px 16px;
+                font: inherit;
+                font-size: 15px;
+                font-weight: 600;
+                background: var(--chip-bg);
+                color: var(--text);
+                cursor: pointer;
+            }
+            
+            .link-btn {
+                display: block;
+                width: 100%;
+                text-align: center;
+                text-decoration: none;
+                border-radius: var(--radius-card);
+                padding: 13px 16px;
+                font-size: 15px;
+                font-weight: 600;
+                background: var(--accent-soft);
+                color: var(--accent);
+            }
+            
+            .result-view {
+                display: none;
+            }
+            
+            .result-view.visible {
+                display: block;
+            }
+            
+            .status-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 11px;
+                border-radius: 999px;
+                background: var(--green-soft);
+                color: var(--green);
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 12px;
+            }
+            
+            .summary-list {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+            
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 6px 0;
+                border-bottom: 0.5px solid var(--separator);
+            }
+            
+            .summary-row:last-child {
+                border-bottom: 0;
+            }
+            
+            .summary-key {
+                color: var(--text-secondary);
+                flex-shrink: 0;
+            }
+            
+            .summary-val {
+                text-align: right;
+                font-weight: 500;
+                word-break: break-word;
+            }
+            
+            .code-box {
+                width: 100%;
+                min-height: 92px;
+                padding: 12px;
+                border-radius: var(--radius-input);
+                background: var(--surface-secondary);
+                color: var(--text);
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 12px;
+                border: 0;
+                resize: none;
+            }
+            
+            .action-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 16px;
+            }
+            
+            .toast {
+                text-align: center;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--green);
+                min-height: 20px;
+                margin-top: 8px;
+            }
+            
+            .hidden {
+                display: none !important;
+            }
+            
+            .footer-note {
+                margin-top: 24px;
+                text-align: center;
+                font-size: 12px;
+                color: var(--text-secondary);
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <header>
+                <h1 id="pageTitle">Teacher Onboarding</h1>
+                <p class="subtitle" id="pageSubtitle">Fill in your Details Below and Send Back the Generated Response.</p>
+            </header>
+            
+            <div class="segmented" id="modeSwitcher" role="tablist" aria-label="Form Type">
+                <button type="button" id="tabTeacher" class="active" role="tab" aria-selected="true">Teacher Onboarding</button>
+                <button type="button" id="tabInquiry" role="tab" aria-selected="false">Parent Inquiry</button>
+            </div>
+            
+            <form id="intakeForm" novalidate>
+                <!-- CONTACT DETAILS -->
+                <div class="section-header" id="contactHeader">Teacher Details</div>
+                <div class="card">
+                    <div class="field">
+                        <label class="field-label" for="primaryName">
+                            <span><span id="primaryNameLabel">Full Name</span><span class="req"></span></span>
+                        </label>
+                        <input id="primaryName" type="text" autocomplete="name" placeholder="" required />
+                    </div>
+                    
+                    <div class="field hidden" id="studentNameField">
+                        <label class="field-label" for="studentName">
+                            <span>Student Name<span class="req"></span></span>
+                        </label>
+                        <input id="studentName" type="text" placeholder="" />
+                    </div>
+                    
+                    <div class="field">
+                        <label class="field-label" for="phone">
+                            <span>Phone Number<span class="req"></span></span>
+                        </label>
+                        <input id="phone" type="tel" autocomplete="tel" placeholder="" required />
+                    </div>
+                    
+                    <div class="field">
+                        <label class="field-label" for="email">
+                            <span>Email Address</span>
+                            <span class="hint">Optional</span>
+                        </label>
+                        <input id="email" type="email" autocomplete="email" placeholder="" />
+                    </div>
+                    
+                    <div class="field">
+                        <label class="field-label" for="location">
+                            <span>Location<span class="req"></span></span>
+                        </label>
+                        <input id="location" type="text" placeholder="" required />
+                    </div>
+                </div>
+                
+                <!-- ACADEMIC PROFILE -->
+                <div class="section-header" id="academicHeader">Academic Profile</div>
+                <div class="card">
+                    <div class="field">
+                        <div class="field-label">
+                            <span><span id="boardsLabel">Curriculum Boards</span><span class="req"></span></span>
+                            <span class="hint" id="boardsHint">Select All that Apply</span>
+                        </div>
+                        <div class="chips" id="boardsChips"></div>
+                        <div class="custom-entry">
+                            <input id="customBoards" type="text" placeholder="Another Board" />
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="field-label">
+                            <span><span id="subjectsLabel">Subjects</span><span class="req"></span></span>
+                            <span class="hint">Select All that Apply</span>
+                        </div>
+                        <div class="chips" id="subjectsChips"></div>
+                        <div class="custom-entry">
+                            <input id="customSubjects" type="text" placeholder="Another Subject" />
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="field-label">
+                            <span><span id="gradesLabel">Grades Taught</span><span class="req"></span></span>
+                            <span class="hint" id="gradesHint">Select All that Apply</span>
+                        </div>
+                        <div class="quick-ranges" id="gradeQuickRanges">
+                        </div>
+                        <div class="chips" id="gradesChips"></div>
+                        <div class="custom-entry">
+                            <input id="customGrades" type="text" placeholder="Another Grade or Level" />
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="field-label">
+                            <span><span id="modeLabel">Teaching Mode</span><span class="req"></span></span>
+                            <span class="hint">Select One or Both</span>
+                        </div>
+                        <div class="chips" id="modesChips"></div>
+                    </div>
+                </div>
+                
+                <!-- EXPERIENCE (TEACHER ONLY) -->
+                <div id="experienceBlock">
+                    <div class="section-header">Teaching Experience</div>
+                    <div class="card">
+                        <div class="field">
+                            <div class="inline-grid">
+                                <div>
+                                    <label class="field-label" for="teachingSinceYear">Teaching Since</label>
+                                    <select id="teachingSinceYear"></select>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="careerBreakYears">Career Break (Years)</label>
+                                    <input id="careerBreakYears" type="number" inputmode="numeric" min="0" max="50" value="0" />
+                                </div>
+                            </div>
+                            <div class="exp-preview" id="experiencePreview"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NOTES -->
+                <div class="section-header">Notes (Optional)</div>
+                <div class="card">
+                    <div class="field">
+                        <label class="field-label" for="notes">
+                        </label>
+                        <textarea id="notes" placeholder="More"></textarea>
+                    </div>
+                </div>
+                
+                <div class="error-banner" id="errorBanner" role="alert"></div>
+                
+                <button type="submit" class="primary-btn" id="submitBtn">Generate Response</button>
+            </form>
+            
+            <!-- RESULT VIEW -->
+            <section class="result-view" id="resultView" aria-live="polite">
+                <div class="status-badge">Response Ready to Send</div>
+                
+                <div class="card">
+                    <div class="summary-list" id="summaryList"></div>
+                </div>
+                
+                <div class="section-header">Send Back via WhatsApp, Messages, or Email</div>
+                <div class="card">
+                    <div class="field">
+                        <div class="field-label">
+                            <span>Import Code (TDB1)</span>
+                            <span class="hint">Copy or Share the Full Reply</span>
+                        </div>
+                        <textarea id="responseOutput" class="code-box" readonly></textarea>
+                    </div>
+                </div>
+                
+                <div class="action-stack">
+                    <button type="button" class="primary-btn" id="shareBtn" style="margin-top:0;">Share Response</button>
+                    <button type="button" class="secondary-btn" id="copyBtn">Copy Import Code</button>
+                    <button type="button" class="secondary-btn" id="downloadBtn">Download .json File</button>
+                    <a class="link-btn" id="openAppLink" href="#">Open Directly in App</a>
+                    <button type="button" class="secondary-btn" id="editBtn">Edit Details</button>
+                </div>
+                
+                <div class="toast" id="toast"></div>
+            </section>
+            
+            <p class="footer-note">No Data is Stored on Any Web Server. Your Response is Packaged Locally in Your Browser.</p>
+        </main>
+        
+        <script>
+            (() => {
+                const CONFIG = {
+                    tokenPrefix: "TDB1:",
+                    urlScheme: "teacherdb",
+                    deepLinkHost: "import",
+                    deepLinkQueryParam: "d"
+                };
+                
+                const PRESETS = {
+                    boards: ["A-Levels", "AP", "CBSE", "IB", "ICSE", "IGCSE", "State Board"],
+                    subjects: [
+                               "Biology", "Business", "Chemistry", "CS", "Economics", "English",
+                               "French", "German", "Hindi", "Mathematics", "Physics", "Spanish"
+                               ],
+                               grades: Array.from({ length: 12 }, (_, idx) => `Grade ${idx + 1}`),
+                               modes: ["Online", "Offline"]
+                };
+                
+                const CURRENT_YEAR = new Date().getFullYear();
+                
+                const state = {
+                    kind: "teacher",
+                    boards: new Set(),
+                    subjects: new Set(),
+                    grades: new Set(),
+                    modes: new Set(),
+                    lastPayload: null,
+                    lastToken: "",
+                    lastDeepLink: "",
+                    lastShareText: ""
+                };
+                
+                const els = {
+                    pageTitle: document.getElementById("pageTitle"),
+                    pageSubtitle: document.getElementById("pageSubtitle"),
+                    modeSwitcher: document.getElementById("modeSwitcher"),
+                    tabTeacher: document.getElementById("tabTeacher"),
+                    tabInquiry: document.getElementById("tabInquiry"),
+                    form: document.getElementById("intakeForm"),
+                    contactHeader: document.getElementById("contactHeader"),
+                    primaryNameLabel: document.getElementById("primaryNameLabel"),
+                    primaryName: document.getElementById("primaryName"),
+                    studentNameField: document.getElementById("studentNameField"),
+                    studentName: document.getElementById("studentName"),
+                    phone: document.getElementById("phone"),
+                    email: document.getElementById("email"),
+                    location: document.getElementById("location"),
+                    academicHeader: document.getElementById("academicHeader"),
+                    boardsLabel: document.getElementById("boardsLabel"),
+                    boardsHint: document.getElementById("boardsHint"),
+                    subjectsLabel: document.getElementById("subjectsLabel"),
+                    gradesLabel: document.getElementById("gradesLabel"),
+                    gradesHint: document.getElementById("gradesHint"),
+                    modeLabel: document.getElementById("modeLabel"),
+                    boardsChips: document.getElementById("boardsChips"),
+                    subjectsChips: document.getElementById("subjectsChips"),
+                    gradesChips: document.getElementById("gradesChips"),
+                    modesChips: document.getElementById("modesChips"),
+                    gradeQuickRanges: document.getElementById("gradeQuickRanges"),
+                    customBoards: document.getElementById("customBoards"),
+                    customSubjects: document.getElementById("customSubjects"),
+                    customGrades: document.getElementById("customGrades"),
+                    experienceBlock: document.getElementById("experienceBlock"),
+                    teachingSinceYear: document.getElementById("teachingSinceYear"),
+                    careerBreakYears: document.getElementById("careerBreakYears"),
+                    experiencePreview: document.getElementById("experiencePreview"),
+                    notesLabel: document.getElementById("notesLabel"),
+                    notes: document.getElementById("notes"),
+                    errorBanner: document.getElementById("errorBanner"),
+                    resultView: document.getElementById("resultView"),
+                    summaryList: document.getElementById("summaryList"),
+                    responseOutput: document.getElementById("responseOutput"),
+                    shareBtn: document.getElementById("shareBtn"),
+                    copyBtn: document.getElementById("copyBtn"),
+                    downloadBtn: document.getElementById("downloadBtn"),
+                    openAppLink: document.getElementById("openAppLink"),
+                    editBtn: document.getElementById("editBtn"),
+                    toast: document.getElementById("toast")
+                };
+                
+                function sortNaturally(items) {
+                    return [...items].sort((a, b) =>
+                                           a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+                                           );
+                }
+                
+                function mergeCustom(selectedSet, rawCustom) {
+                    const merged = new Map();
+                    const addItem = (val) => {
+                        const clean = val.trim();
+                        if (!clean) return;
+                        const key = clean.toLowerCase();
+                        if (!merged.has(key)) merged.set(key, clean);
+                    };
+                    selectedSet.forEach(addItem);
+                    rawCustom.split(",").forEach(addItem);
+                    return sortNaturally(merged.values());
+                }
+                
+                function syncChipStyles(container, targetSet) {
+                    container.querySelectorAll(".chip").forEach((btn) => {
+                        btn.classList.toggle("selected", targetSet.has(btn.dataset.value));
+                    });
+                }
+                
+                function renderChips(container, options, targetSet, isSingleSelectFn, customInputEl) {
+                    container.innerHTML = "";
+                    options.forEach((item) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "chip" + (targetSet.has(item) ? " selected" : "");
+                        btn.textContent = item;
+                        btn.dataset.value = item;
+                        btn.addEventListener("click", () => {
+                            const single = isSingleSelectFn ? isSingleSelectFn() : false;
+                            if (single) {
+                                targetSet.clear();
+                                targetSet.add(item);
+                                if (customInputEl) customInputEl.value = "";
+                                syncChipStyles(container, targetSet);
+                            } else {
+                                if (targetSet.has(item)) {
+                                    targetSet.delete(item);
+                                } else {
+                                    targetSet.add(item);
+                                }
+                                btn.classList.toggle("selected", targetSet.has(item));
+                            }
+                        });
+                        container.appendChild(btn);
+                    });
+                }
+                
+                function initYears() {
+                    els.teachingSinceYear.innerHTML = "";
+                    for (let year = CURRENT_YEAR; year >= CURRENT_YEAR - 50; year--) {
+                        const opt = document.createElement("option");
+                        opt.value = String(year);
+                        opt.textContent = String(year);
+                        els.teachingSinceYear.appendChild(opt);
+                    }
+                    updateExperiencePreview();
+                }
+                
+                function updateExperiencePreview() {
+                    const startYear = parseInt(els.teachingSinceYear.value, 10) || CURRENT_YEAR;
+                    const maxBreak = Math.max(0, CURRENT_YEAR - startYear);
+                    els.careerBreakYears.max = String(maxBreak);
+                    
+                    let breakYears = parseInt(els.careerBreakYears.value, 10);
+                    if (Number.isNaN(breakYears) || breakYears < 0) breakYears = 0;
+                    if (breakYears > maxBreak) breakYears = maxBreak;
+                    
+                    const yrs = Math.max(0, CURRENT_YEAR - startYear - breakYears);
+                    els.experiencePreview.textContent =
+                    yrs === 0
+                    ? `Calculated Experience: Less than 1 Year (Since ${startYear})`
+                    : `Calculated Experience: ${yrs} ${yrs === 1 ? "Year" : "Years"} (Since ${startYear})`;
+                }
+                
+                function clampToSingle(targetSet, container) {
+                    if (targetSet.size > 1) {
+                        const first = targetSet.values().next().value;
+                        targetSet.clear();
+                        targetSet.add(first);
+                        syncChipStyles(container, targetSet);
+                    }
+                }
+                
+                function setFormKind(kind) {
+                    state.kind = kind === "inquiry" ? "inquiry" : "teacher";
+                    const isTeacher = state.kind === "teacher";
+                    
+                    els.tabTeacher.classList.toggle("active", isTeacher);
+                    els.tabTeacher.setAttribute("aria-selected", String(isTeacher));
+                    els.tabInquiry.classList.toggle("active", !isTeacher);
+                    els.tabInquiry.setAttribute("aria-selected", String(!isTeacher));
+                    
+                    document.title = isTeacher ? "Teacher Onboarding Form" : "Parent Inquiry Form";
+                    els.pageTitle.textContent = isTeacher ? "Teacher Onboarding" : "Parent Inquiry";
+                    els.pageSubtitle.textContent = isTeacher
+                    ? "Share Your Teaching Profile so we can Match You with Relevant Students."
+                    : "Share Your Tuition Requirements so we can Match the Best Teachers for You.";
+                    
+                    els.contactHeader.textContent = isTeacher ? "Teacher Details" : "Parent & Student Details";
+                    els.primaryNameLabel.textContent = isTeacher ? "Full Name" : "Parent Name";
+                    els.primaryName.placeholder = isTeacher ? "" : "";
+                    els.studentNameField.classList.toggle("hidden", isTeacher);
+                    els.studentName.required = !isTeacher;
+                    
+                    els.academicHeader.textContent = isTeacher ? "Academic Profile" : "Tuition Requirements";
+                    els.boardsLabel.textContent = isTeacher ? "Curriculum Boards" : "Curriculum Board";
+                    els.boardsHint.textContent = isTeacher ? "Select All that Apply" : "Select One";
+                    els.customBoards.placeholder = isTeacher
+                    ? "Another Board"
+                    : "Another Board";
+                    
+                    els.subjectsLabel.textContent = isTeacher ? "Subjects" : "Subjects Needed";
+                    
+                    els.gradesLabel.textContent = isTeacher ? "Grades Taught" : "Student Grade";
+                    els.gradesHint.textContent = isTeacher ? "Select All that Apply" : "Select One";
+                    els.customGrades.placeholder = isTeacher
+                    ? "Another Grade or Level"
+                    : "Another Grade or Level";
+                    els.gradeQuickRanges.classList.toggle("hidden", !isTeacher);
+                    
+                    els.modeLabel.textContent = isTeacher ? "Teaching Mode" : "Preferred Mode";
+                    els.experienceBlock.classList.toggle("hidden", !isTeacher);
+                    
+                    els.notes.placeholder = isTeacher
+                    ? "More"
+                    : "More";
+                    
+                    if (!isTeacher) {
+                        clampToSingle(state.boards, els.boardsChips);
+                        clampToSingle(state.grades, els.gradesChips);
+                    }
+                    
+                    hideError();
+                }
+                
+                function showError(message) {
+                    els.errorBanner.textContent = message;
+                    els.errorBanner.classList.add("visible");
+                    els.errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+                
+                function hideError() {
+                    els.errorBanner.classList.remove("visible");
+                    els.errorBanner.textContent = "";
+                }
+                
+                function encodeBase64URL(str) {
+                    const bytes = new TextEncoder().encode(str);
+                    let binary = "";
+                    for (let i = 0; i < bytes.length; i++) {
+                        binary += String.fromCharCode(bytes[i]);
+                    }
+                    return btoa(binary)
+                    .replace(/\+/g, "-")
+                    .replace(/\//g, "_")
+                    .replace(/=+$/, "");
+                }
+                
+                function buildPayload() {
+                    const isTeacher = state.kind === "teacher";
+                    const name = els.primaryName.value.trim();
+                    const studentName = els.studentName.value.trim();
+                    const phone = els.phone.value.trim();
+                    const email = els.email.value.trim();
+                    const location = els.location.value.trim();
+                    const notes = els.notes.value.trim();
+                    
+                    const boards = isTeacher
+                    ? mergeCustom(state.boards, els.customBoards.value)
+                    : (() => {
+                        const custom = els.customBoards.value.trim();
+                        if (custom) return [custom];
+                        return Array.from(state.boards).slice(0, 1);
+                    })();
+                    
+                    const subjects = mergeCustom(state.subjects, els.customSubjects.value);
+                    
+                    const grades = isTeacher
+                    ? mergeCustom(state.grades, els.customGrades.value)
+                    : (() => {
+                        const custom = els.customGrades.value.trim();
+                        if (custom) return [custom];
+                        return Array.from(state.grades).slice(0, 1);
+                    })();
+                    
+                    const modes = PRESETS.modes.filter((m) => state.modes.has(m));
+                    
+                    if (!name) return { error: `Please Enter ${isTeacher ? "Your Full Name" : "the Parent Name"}.` };
+                    if (!isTeacher && !studentName) return { error: "Please Enter the Student's Name." };
+                    if (!phone) return { error: "Please Enter a Phone Number." };
+                    if (!location) return { error: "Please Enter Your Location." };
+                    if (boards.length === 0) return { error: `Please Select or Enter ${isTeacher ? "at least One Curriculum Board" : "a Curriculum Board"}.` };
+                    if (subjects.length === 0) return { error: "Please Select or Enter at least One Subject." };
+                    if (grades.length === 0) return { error: `Please Select or Enter ${isTeacher ? "at least One Grade" : "the Student's Grade"}.` };
+                    if (modes.length === 0) return { error: "Please Select Online, Offline, or Both." };
+                    
+                    const basePayload = {
+                        kind: state.kind,
+                        name,
+                        phone,
+                        email,
+                        boards,
+                        subjects,
+                        grades,
+                        modes,
+                        location,
+                        notes
+                    };
+                    
+                    if (isTeacher) {
+                        const teachingSinceYear = parseInt(els.teachingSinceYear.value, 10) || CURRENT_YEAR;
+                        const maxBreak = Math.max(0, CURRENT_YEAR - teachingSinceYear);
+                        const rawBreak = parseInt(els.careerBreakYears.value, 10) || 0;
+                        const careerBreakYears = Math.min(Math.max(0, rawBreak), maxBreak);
+                        
+                        return {
+                            payload: {
+                                ...basePayload,
+                                teachingSinceYear,
+                                careerBreakYears
+                            }
+                        };
+                    }
+                    
+                    return {
+                        payload: {
+                            ...basePayload,
+                            studentName
+                        }
+                    };
+                }
+                
+                function renderSummary(payload) {
+                    const rows = [];
+                    if (payload.kind === "teacher") {
+                        const yrs = Math.max(0, CURRENT_YEAR - payload.teachingSinceYear - payload.careerBreakYears);
+                        rows.push(["Name", payload.name]);
+                        rows.push(["Phone", payload.phone]);
+                        if (payload.email) rows.push(["Email", payload.email]);
+                        rows.push(["Location", payload.location]);
+                        rows.push(["Boards", payload.boards.join(", ")]);
+                        rows.push(["Subjects", payload.subjects.join(", ")]);
+                        rows.push(["Grades", payload.grades.join(", ")]);
+                        rows.push(["Mode", payload.modes.join(" / ")]);
+                        rows.push(["Experience", yrs === 0 ? `< 1 Year (Since ${payload.teachingSinceYear})` : `${yrs} Years (Since ${payload.teachingSinceYear})`]);
+                        if (payload.notes) rows.push(["Notes", payload.notes]);
+                    } else {
+                        rows.push(["Parent", payload.name]);
+                        rows.push(["Student", payload.studentName]);
+                        rows.push(["Phone", payload.phone]);
+                        if (payload.email) rows.push(["Email", payload.email]);
+                        rows.push(["Location", payload.location]);
+                        rows.push(["Board", payload.boards.join(", ")]);
+                        rows.push(["Subjects", payload.subjects.join(", ")]);
+                        rows.push(["Grade", payload.grades.join(", ")]);
+                        rows.push(["Preferred Mode", payload.modes.join(" / ")]);
+                        if (payload.notes) rows.push(["Notes", payload.notes]);
+                    }
+                    
+                    els.summaryList.innerHTML = "";
+                    rows.forEach(([k, v]) => {
+                        const row = document.createElement("div");
+                        row.className = "summary-row";
+                        
+                        const keyEl = document.createElement("span");
+                        keyEl.className = "summary-key";
+                        keyEl.textContent = k;
+                        
+                        const valEl = document.createElement("span");
+                        valEl.className = "summary-val";
+                        valEl.textContent = v;
+                        
+                        row.append(keyEl, valEl);
+                        els.summaryList.appendChild(row);
+                    });
+                }
+                
+                function showToast(msg) {
+                    els.toast.textContent = msg;
+                    clearTimeout(showToast._timer);
+                    showToast._timer = setTimeout(() => {
+                        els.toast.textContent = "";
+                    }, 2600);
+                }
+                
+                // Event Wiring
+                els.tabTeacher.addEventListener("click", () => setFormKind("teacher"));
+                els.tabInquiry.addEventListener("click", () => setFormKind("inquiry"));
+                
+                els.teachingSinceYear.addEventListener("change", updateExperiencePreview);
+                els.careerBreakYears.addEventListener("input", updateExperiencePreview);
+                
+                // Clear preset chips when typing a custom value in single-select inquiry mode
+                els.customBoards.addEventListener("input", () => {
+                    if (state.kind === "inquiry" && els.customBoards.value.trim().length > 0) {
+                        state.boards.clear();
+                        syncChipStyles(els.boardsChips, state.boards);
+                    }
+                });
+                
+                els.customGrades.addEventListener("input", () => {
+                    if (state.kind === "inquiry" && els.customGrades.value.trim().length > 0) {
+                        state.grades.clear();
+                        syncChipStyles(els.gradesChips, state.grades);
+                    }
+                });
+                
+                els.gradeQuickRanges.addEventListener("click", (e) => {
+                    const btn = e.target.closest("button[data-range]");
+                    if (!btn) return;
+                    const range = btn.dataset.range;
+                    if (range === "clear") {
+                        state.grades.clear();
+                    } else {
+                        const [start, end] = range.split("-").map(Number);
+                        for (let g = start; g <= end; g++) {
+                            state.grades.add(`Grade ${g}`);
+                        }
+                    }
+                    syncChipStyles(els.gradesChips, state.grades);
+                });
+                
+                els.form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    hideError();
+                    
+                    const { payload, error } = buildPayload();
+                    if (error) {
+                        showError(error);
+                        return;
+                    }
+                    
+                    const json = JSON.stringify(payload);
+                    const encoded = encodeBase64URL(json);
+                    const token = `${CONFIG.tokenPrefix}${encoded}`;
+                    const deepLink = `${CONFIG.urlScheme}://${CONFIG.deepLinkHost}?${CONFIG.deepLinkQueryParam}=${encoded}`;
+                    
+                    const header = payload.kind === "teacher"
+                    ? `Teacher Onboarding — ${payload.name}`
+                    : `Parent Inquiry — ${payload.name} (${payload.studentName})`;
+                    
+                    state.lastPayload = payload;
+                    state.lastToken = token;
+                    state.lastDeepLink = deepLink;
+                    state.lastShareText = `${header}\n\n${token}`;
+                    
+                    renderSummary(payload);
+                    els.responseOutput.value = token;
+                    els.openAppLink.href = deepLink;
+                    
+                    els.form.classList.add("hidden");
+                    els.modeSwitcher.classList.add("hidden");
+                    els.resultView.classList.add("visible");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+                
+                els.shareBtn.addEventListener("click", async () => {
+                    if (!state.lastPayload) return;
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: state.lastPayload.kind === "teacher" ? "Teacher Onboarding Response" : "Parent Inquiry Response",
+                                text: state.lastShareText
+                            });
+                            return;
+                        } catch (_) {
+                            // Fall through to copy if cancelled or unsupported
+                        }
+                    }
+                    try {
+                        await navigator.clipboard.writeText(state.lastShareText);
+                        showToast("Response copied. Paste into WhatsApp, Messages, or Email.");
+                    } catch (_) {
+                        els.responseOutput.select();
+                        showToast("Select and Copy the Import Code Above.");
+                    }
+                });
+                
+                els.copyBtn.addEventListener("click", async () => {
+                    try {
+                        await navigator.clipboard.writeText(state.lastShareText);
+                        showToast("Import Code Copied.");
+                    } catch (_) {
+                        els.responseOutput.select();
+                        document.execCommand("copy");
+                        showToast("Import Code Copied.");
+                    }
+                });
+                
+                els.downloadBtn.addEventListener("click", () => {
+                    if (!state.lastPayload) return;
+                    const safeName = state.lastPayload.name.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "Response";
+                    const prefix = state.lastPayload.kind === "teacher" ? "Teacher" : "Inquiry";
+                    
+                    const blob = new Blob([JSON.stringify(state.lastPayload, null, 2)], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `${prefix}_${safeName}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast("JSON File Downloaded.");
+                });
+                
+                els.editBtn.addEventListener("click", () => {
+                    els.resultView.classList.remove("visible");
+                    els.form.classList.remove("hidden");
+                    const params = new URLSearchParams(window.location.search);
+                    if (!params.get("type")) {
+                        els.modeSwitcher.classList.remove("hidden");
+                    }
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+                
+                // Initialize UI
+                renderChips(els.boardsChips, PRESETS.boards, state.boards, () => state.kind === "inquiry", els.customBoards);
+                renderChips(els.subjectsChips, PRESETS.subjects, state.subjects, () => false, null);
+                renderChips(els.gradesChips, PRESETS.grades, state.grades, () => state.kind === "inquiry", els.customGrades);
+                renderChips(els.modesChips, PRESETS.modes, state.modes, () => false, null);
+                initYears();
+                
+                const urlType = (new URLSearchParams(window.location.search).get("type") || "").toLowerCase();
+                if (urlType === "teacher" || urlType === "inquiry") {
+                    setFormKind(urlType);
+                    els.modeSwitcher.classList.add("hidden");
+                } else {
+                    setFormKind("teacher");
+                }
+            })();
+        </script>
+    </body>
+</html>
